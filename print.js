@@ -122,10 +122,11 @@
       <div style="align-self:flex-end;width:250px;text-align:center;display:flex;flex-direction:column;gap:4px"><span>TP.HCM, ngày ${di.d || '....../....../......'}</span><span>Ký và ghi rõ họ tên</span><span style="padding-top:60px;font-weight:700">${e(p.kh)}</span></div></div>`, '', 'padding:13mm 17mm 12mm');
   }
 
-  /* ---------- Trang 1: Lái thử = Lệnh + Phiếu yêu cầu; Công tác = 2 lệnh như mẫu gốc ---------- */
+  /* ---------- Trang 1: Lái thử = Lệnh + Phiếu yêu cầu; Công tác = 1 lệnh (v1.4.1: bỏ bản thứ 2 cho đỡ tốn giấy) ---------- */
   function trang1(p) {
+    if (p.muc !== 'Khách lái thử') return page(lenh(p));
     const sep = '<div style="border-top:1px dashed #9aa1ab;margin:4mm 0"></div>';
-    return page(`<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%">${lenh(p)}${sep}${p.muc === 'Khách lái thử' ? phieu(p) : lenh(p)}</div>`);
+    return page(`<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%">${lenh(p)}${sep}${phieu(p)}</div>`);
   }
   /** Hồ sơ nhân viên in: lái thử = trang 1 + cam kết; công tác = trang 1. */
   function hoSo(p, x) { return p.muc === 'Khách lái thử' ? [trang1(p), camket(p, x)] : [trang1(p)]; }
