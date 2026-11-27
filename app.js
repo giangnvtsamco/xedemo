@@ -54,7 +54,7 @@
   const KEY = 'xedemo_auth';
   let A = (() => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } })();
   let D = null, STAFF = [], tab = 'xe', printCache = {};
-  const APP_V = '1.4.1', SITE = 'https://xedemo.vinfastsamcobinhtan.com/';
+  const APP_V = '1.4.2', SITE = 'https://xedemo.vinfastsamcobinhtan.com/';
   // Lưu bản dữ liệu gần nhất trên máy: mở app là thấy ngay, rồi cập nhật ngầm
   const cKey = () => 'xedemo_cache_' + (A && A.ten || '');
   const cacheGet = () => { try { return JSON.parse(localStorage.getItem(cKey()) || 'null'); } catch (e) { return null; } };

@@ -270,7 +270,7 @@
 <script src="config.js"></script>
 <script src="https://giangnvtsamco.github.io/samco-core/v1/api.js"></script>
 <script src="https://giangnvtsamco.github.io/samco-core/v1/ui.js?v=1.1"></script>
-<script src="print.js?v=1.4.1"></script>
+<script src="print.js?v=1.4.2"></script>
 <script>
 XP.init({ base: '' });
 let PIN = (() => { try { return sessionStorage.getItem('xedemo_admin') || ''; } catch (e) { return ''; } })();
@@ -296,7 +296,7 @@ $('#lgBtn').onclick = () => busy($('#lgBtn'), 'Đang kiểm tra', async () => {
 $('#lgPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lgBtn').click(); });
 // đủ 4 số là tự vào, không cần bấm nút
 $('#lgPin').addEventListener('input', () => { const v = $('#lgPin').value.trim(); if (/^\d{4}$/.test(v) && !$('#lgBtn').disabled) $('#lgBtn').click(); });
-appFoot('Xe Demo · Quản lý', '1.4.1', $('#appFoot'));
+appFoot('Xe Demo · Quản lý', '1.4.2', $('#appFoot'));
 $('#btnOut').onclick = () => { PIN = ''; try { sessionStorage.removeItem('xedemo_admin'); } catch (e) {} showLogin(); };
 function start() { $('#vLogin').hidden = true; $('#vApp').hidden = false; load(); }
 
@@ -366,7 +366,7 @@ function renderXe() {
     <div class="small"><b>${esc(L[m.bien] || '')} ${esc(m.bien)}</b> · ${esc(m.nguoi)} · ${esc(m.di)} · ${esc(m.nguoiDuyet)}: <b style="color:var(--bad)">${esc(m.yKien)}</b></div>
     <div class="acts"><button class="btn sm out" data-giay>Đã có chữ ký giấy</button></div></div>`).join('')}</details>` : '';
   $('#dvBox').innerHTML = Q.dv.length ? `<div class="box"><span class="sect">Xe đang ở Phòng Dịch vụ</span>${Q.dv.map(d => `<div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px">
-    <div class="small"><b>${esc(d.id)}</b> · giao ${esc(d.giao)}${d.nhanDk ? ' · hẹn nhận ' + esc(d.nhanDk) : ''} · ${esc(d.congViec)} <button class="btn sm" data-reprint="${esc(d.id)}" style="margin-left:6px">In lại</button>${d.cho.length > 1 ? `<button class="btn sm ok" data-nhanall="${esc(d.id)}" style="margin-left:6px">Nhận lại cả ${d.cho.length} xe</button>` : ''}</div>
+    <div class="small"><b>${esc(d.id)}</b> · giao ${esc(d.giao)}${d.nhanDk ? ' · hẹn nhận ' + esc(d.nhanDk) : ''} · ${esc(d.congViec)} <button class="btn sm" data-reprint="${esc(d.id)}" style="margin-left:6px">In lại</button>${d.cho.length > 1 ? `<button class="btn sm ok" data-nhanall="${esc(d.id)}" style="margin-left:6px">Nhận lại cả ${d.cho.length} xe</button>` : ''}${!d.cho.length ? `<br><span class="chip mute">${d.giuXe ? 'Không còn xe ở dịch vụ' : 'Không giữ xe'}</span> <button class="btn sm ok" data-xong="${esc(d.id)}" style="margin-left:6px">Hoàn tất</button>` : ''}</div>
     ${d.cho.map(x => `<div class="dv-row" data-lt="${esc(x.id)}"><span><b>${esc(x.loai)}</b> <span class="mono small">${esc(x.bien)}</span></span>
       <span style="display:flex;gap:6px"><input class="inp mono" data-k="odo" placeholder="ODO nhận lại" style="min-height:36px;max-width:150px" value="${esc(x.odoDi)}"><input class="inp mono" data-k="pin" placeholder="Pin % (nếu đổi)" style="min-height:36px;max-width:130px"></span>
       <button class="btn sm ok" data-nhan>Nhận lại xe</button></div>`).join('')}</div>`).join('')}</div>` : '';
@@ -443,6 +443,11 @@ async function printId(id, kind) {
 }));
 $('#dvBox').addEventListener('click', e => {
   const rp = e.target.closest('[data-reprint]'); if (rp) return XP.print([XP.lenhDv(dvFromRecord(Q.dv.find(x => x.id === rp.dataset.reprint)))]);
+  const xg = e.target.closest('[data-xong]');
+  if (xg) {
+    if (!confirm('Hoàn tất lệnh ' + xg.dataset.xong + '? Lệnh sẽ không còn hiện ở mục này.')) return;
+    return busy(xg, '', async () => { try { await call('adminDvDone', PIN, xg.dataset.xong); toast('Đã hoàn tất ' + xg.dataset.xong); load(); } catch (err) { toast(err, 1); } });
+  }
   const all = e.target.closest('[data-nhanall]');
   if (all) {
     if (!confirm('Nhận lại cả ' + all.dataset.nhanall + '? ODO và pin của từng xe giữ như lúc giao (xe nào khác thì nhận lại riêng xe đó).')) return;
