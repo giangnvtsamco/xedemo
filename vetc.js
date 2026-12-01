@@ -1,4 +1,4 @@
-/* Tab Thanh toán VETC · trang Quản lý Xe Demo (v1.2)
+/* Tab Thanh toán VETC · trang Quản lý Xe Demo (v1.3)
  * 1. Nạp Bảng kê hóa đơn điện tử (Excel tải từ VETC)   2. Nạp các file hóa đơn PDF
  * → kiểm tra đủ hóa đơn
  * → lập Giấy đề nghị thanh toán tiền mặt + Bảng kê phí VETC, ghép cùng hóa đơn thành 1 file PDF
@@ -6,7 +6,7 @@
  * Dùng chung: PIN, call, $, $$, esc, toast, busy, norm (quanly.html + samco-core). */
 (() => {
   const LIB = {
-    xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js', // v1.3: bản vá lỗi bảo mật của 0.18.5
     pdfjs: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
     pdfjsWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
     pdflib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',

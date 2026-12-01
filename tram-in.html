@@ -7,7 +7,7 @@
 <title>Trạm in · Xe Demo</title>
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Tinos:ital,wght@0,400;0,700;1,400&family=Arimo:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://giangnvtsamco.github.io/samco-core/v1/style.css?v=1.1">
+<link rel="stylesheet" href="https://giangnvtsamco.github.io/samco-core/v1/style.css?v=1.2">
 <style>
   /* trải nghiệm như app: chạm 2 lần không phóng to, không nháy xanh khi chạm */
   html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -63,8 +63,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="https://giangnvtsamco.github.io/samco-core/v1/api.js"></script>
-<script src="https://giangnvtsamco.github.io/samco-core/v1/ui.js?v=1.1"></script>
+<script src="https://giangnvtsamco.github.io/samco-core/v1/api.js?v=1.2"></script>
+<script src="https://giangnvtsamco.github.io/samco-core/v1/ui.js?v=1.2"></script>
 <script src="print.js?v=1.4.2"></script>
 <script>
 (function () {
@@ -158,7 +158,7 @@
   }
 
   XP.init({ base: '' });
-  appFoot('Xe Demo · Trạm in', '1.4.2', $('#appFoot'));
+  appFoot('Xe Demo · Trạm in', '1.4.3', $('#appFoot'));
   renderLog();
   $('#maBtn').onclick = () => {
     const v = $('#ma').value.replace(/\D/g, '');
