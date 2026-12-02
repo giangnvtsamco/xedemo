@@ -1,6 +1,6 @@
 # Xe Demo · VinFast SAMCO Bình Tân
 
-https://xedemo.vinfastsamcobinhtan.com · bản **v1.4.2**
+https://xedemo.vinfastsamcobinhtan.com · bản **v1.4.3**
 
 ## Kiến trúc
 Giao diện (GitHub Pages) → Apps Script (link `/exec` trong `config.js`) → Google Sheet + Drive.
@@ -33,6 +33,7 @@ Dùng bộ chung `samco-core/v1`. Ảnh GPLX lưu trong thư mục Drive "Xe Lá
 3. Đổi link Apps Script: chỉ sửa `config.js`.
 
 ## Phiên bản
+- v1.4.3 (12/2026): chân trang hiện phiên bản máy chủ (samco-core v1.2); tab VETC đọc Excel bằng SheetJS 0.20.3 (bản vá lỗi bảo mật). Apps Script 1.4.3: email báo Giang khi nhập sai mã nhiều lần (không khóa), menu bỏ "Chuyển dữ liệu từ App Sale".
 - v1.4.2 (27/11/2026): lệnh dịch vụ không còn xe ở dịch vụ (VD lệnh "Không giữ xe") có nút **Hoàn tất** để ẩn khỏi trang Quản lý. Apps Script 1.4.2 (hàm `adminDvDone`).
 - v1.4.1 (27/11/2026): lệnh công tác chỉ in 1 bản/trang (bỏ bản thứ 2 cho đỡ tốn giấy). Phiếu lái thử giữ nguyên (lệnh + phiếu yêu cầu + giấy cam kết).
 - v1.2 (18/11/2026): tab VETC ở trang Quản lý: nạp bảng kê Excel + hóa đơn PDF → 1 bộ hồ sơ PDF (Giấy đề nghị thanh toán BS-TC07a · Bảng kê phí VETC · hóa đơn) đúng mẫu sheet THANH TOÁN PHÍ VETC; lưu Drive, sổ VETC theo tháng.
